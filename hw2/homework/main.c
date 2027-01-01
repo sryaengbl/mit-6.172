@@ -52,6 +52,15 @@ extern void sort_c(data_t*, int, int);
 extern void sort_m(data_t*, int, int);
 extern void sort_f(data_t*, int, int);
 
+extern int cutoff;
+#define SORT_C(n) \
+  static void sort_c_##n(data_t* A, int p, int r) { cutoff = n; sort_c(A, p, r); }
+SORT_C(8)
+SORT_C(16)
+SORT_C(32)
+SORT_C(64)
+SORT_C(128)
+
 int main(int argc, char** argv) {
   int N, R, optchar, printFlag = 0;
   unsigned int seed = 0;
@@ -60,13 +69,18 @@ int main(int argc, char** argv) {
   // the struct contains two fields --- the function pointer to the sort function
   // and its name (for printing)
   struct testFunc_t testFunc[] = {
-    {&sort_a, "sort_a\t\t"},
-    {&sort_a, "sort_a repeated\t"},
-    //{&sort_i, "sort_i\t\t"},
-    //{&sort_p, "sort_p\t\t"},
-    //{&sort_c, "sort_c\t\t"},
-    //{&sort_m, "sort_m\t\t"},
-    //{&sort_f, "sort_f\t\t"},
+    // {&sort_a, "sort_a\t\t"},
+    // {&sort_a, "sort_a repeated\t"},
+    // {&sort_i, "sort_i\t\t"},
+    // {&sort_p, "sort_p\t\t"},
+    // {&sort_c, "sort_c\t\t"},
+    // {&sort_c_8, "sort_c 8\t\t"},
+    // {&sort_c_16, "sort_c 16\t\t"},
+    // {&sort_c_32, "sort_c 32\t\t"},
+    // {&sort_c_64, "sort_c 64\t\t"},
+    // {&sort_c_128, "sort_c 128\t\t"},
+    {&sort_m, "sort_m\t\t"},
+    // {&sort_f, "sort_f\t\t"},
   };
   const int kNumOfFunc = sizeof(testFunc) / sizeof(testFunc[0]);
 
